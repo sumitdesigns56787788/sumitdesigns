@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUMXT DESIGNS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5fa;
+ color:#172033;
+}
+header{
+ background:#101a35;
+ color:white;
+ text-align:center;
+ padding:25px 10px;
+}
+header h1{color:#ffd43b;margin:0;font-size:30px}
+header p{margin-bottom:0}
+.container{max-width:1100px;margin:auto;padding:20px}
+h2{text-align:center}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:10px;
+ box-shadow:0 3px 12px #0001;
+}
+.poster{
+ height:150px;
+ border-radius:9px;
+ background:linear-gradient(135deg,#172554,#7c3aed);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:white;
+ font-size:22px;
+ font-weight:bold;
+}
+.card h3{font-size:15px}
+.price{color:green;font-weight:bold;margin-bottom:10px}
+button{
+ width:100%;
+ padding:12px;
+ border:0;
+ border-radius:8px;
+ background:#ffbd24;
+ font-weight:bold;
+ cursor:pointer;
+}
+#orderPage{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#f3f5fa;
+ padding:20px;
+ overflow:auto;
+}
+.form{
+ max-width:450px;
+ margin:30px auto;
+ padding:20px;
+ background:white;
+ border-radius:12px;
+}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0 15px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:16px;
+}
+textarea{min-height:100px}
+.back{background:#26365e;color:white;margin-top:10px}
+footer{text-align:center;padding:20px;color:#666}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>SUMXT DESIGNS</h1>
+ <p>Your Ideas, Our Designs</p>
+</header>
+
+<main class="container" id="home">
+ <h2>Our Poster Collection</h2>
+ <div class="grid" id="posterGrid"></div>
+</main>
+
+<section id="orderPage">
+ <div class="form">
+  <h2>Place Your Order</h2>
+  <p id="selectedPoster"></p>
+
+  <form id="orderForm">
+   <label>Your Name</label>
+   <input id="customerName" required placeholder="Enter your name">
+
+   <label>Mobile Number</label>
+   <input id="mobile" type="tel" maxlength="10"
+   pattern="[0-9]{10}" required placeholder="10 digit mobile number">
+
+   <label>Poster Description</label>
+   <textarea id="details" required
+   placeholder="Describe your poster..."></textarea>
+
+   <button type="submit">Order on WhatsApp</button>
+  </form>
+
+  <button class="back" onclick="closeOrder()">Back</button>
+ </div>
+</section>
+
+<footer>© 2026 SUMXT DESIGNS</footer>
+
+<script>
+const whatsappNumber="918082966942";
+let selected=null;
+
+const posters=Array.from({length:30},(_,i)=>({
+ name:"Poster Design "+(i+1),
+ price:49
+}));
+
+const grid=document.getElementById("posterGrid");
+
+posters.forEach((poster,index)=>{
+ const card=document.createElement("div");
+ card.className="card";
+
+ card.innerHTML=`
+  <div class="poster">
+   SUMXT<br>DESIGNS<br>#${index+1}
+  </div>
+  <h3>${poster.name}</h3>
+  <div class="price">₹${poster.price}</div>
+  <button onclick="openOrder(${index})">Order Now</button>
+ `;
+
+ grid.appendChild(card);
+});
+
+function openOrder(index){
+ selected=posters[index];
+
+ document.getElementById("selectedPoster").textContent=
+ selected.name+" | ₹"+selected.price;
+
+ document.getElementById("home").style.display="none";
+ document.querySelector("header").style.display="none";
+ document.querySelector("footer").style.display="none";
+ document.getElementById("orderPage").style.display="block";
+}
+
+function closeOrder(){
+ document.getElementById("orderPage").style.display="none";
+ document.getElementById("home").style.display="block";
+ document.querySelector("header").style.display="block";
+ document.querySelector("footer").style.display="block";
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("customerName").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const details=document.getElementById("details").value.trim();
+
+ const message=
+ "New Poster Order\n"+
+ "Name: "+name+"\n"+
+ "Mobile: "+mobile+"\n"+
+ "Poster: "+selected.name+"\n"+
+ "Price: ₹"+selected.price+"\n"+
+ "Details: "+details;
+
+ window.open(
+  "https://wa.me/"+whatsappNumber+
+  "?text="+encodeURIComponent(message),
+  "_blank"
+ );
+});
+</script>
+
+</body>
+</html>
