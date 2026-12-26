@@ -4,197 +4,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SUMXT DESIGNS</title>
-
+<title>SUMXT DESIGNS | Poster Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f5fa;
- color:#172033;
-}
-header{
- background:#101a35;
- color:white;
- text-align:center;
- padding:25px 10px;
-}
-header h1{color:#ffd43b;margin:0;font-size:30px}
-header p{margin-bottom:0}
-.container{max-width:1100px;margin:auto;padding:20px}
-h2{text-align:center}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.card{
- background:white;
- border-radius:12px;
- padding:10px;
- box-shadow:0 3px 12px #0001;
-}
-.poster{
- height:150px;
- border-radius:9px;
- background:linear-gradient(135deg,#172554,#7c3aed);
- display:flex;
- justify-content:center;
- align-items:center;
- text-align:center;
- color:white;
- font-size:22px;
- font-weight:bold;
-}
-.card h3{font-size:15px}
-.price{color:green;font-weight:bold;margin-bottom:10px}
-button{
- width:100%;
- padding:12px;
- border:0;
- border-radius:8px;
- background:#ffbd24;
- font-weight:bold;
- cursor:pointer;
-}
-#orderPage{
- display:none;
- position:fixed;
- inset:0;
- background:#f3f5fa;
- padding:20px;
- overflow:auto;
-}
-.form{
- max-width:450px;
- margin:30px auto;
- padding:20px;
- background:white;
- border-radius:12px;
-}
-input,textarea{
- width:100%;
- padding:12px;
- margin:8px 0 15px;
- border:1px solid #ccc;
- border-radius:8px;
- font-size:16px;
-}
-textarea{min-height:100px}
-.back{background:#26365e;color:white;margin-top:10px}
-footer{text-align:center;padding:20px;color:#666}
-@media(min-width:700px){
- .grid{grid-template-columns:repeat(4,1fr)}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#171717}
+header{background:#101827;color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{color:#cbd5e1;margin:9px 0 0}
+.hero{text-align:center;padding:35px 15px 20px}
+.hero h2{font-size:27px;margin:0 0 10px}
+.hero p{color:#666;margin:0}
+.container{max-width:1100px;margin:auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #00000012}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#ddd}
+.info{padding:13px}
+.info h3{margin:0 0 8px;font-size:17px}
+.price{font-weight:bold;color:#087b45;font-size:18px}
+button{width:100%;border:0;border-radius:8px;padding:12px;background:#087b45;color:white;font-weight:bold;font-size:15px;margin-top:10px;cursor:pointer}
+button:active{opacity:.8}
+footer{background:#101827;color:white;text-align:center;padding:23px;margin-top:35px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero h2{font-size:23px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>SUMXT DESIGNS</h1>
- <p>Your Ideas, Our Designs</p>
+<h1>SUMXT DESIGNS</h1>
+<p>Your Creative Partner</p>
 </header>
 
-<main class="container" id="home">
- <h2>Our Poster Collection</h2>
- <div class="grid" id="posterGrid"></div>
-</main>
-
-<section id="orderPage">
- <div class="form">
-  <h2>Place Your Order</h2>
-  <p id="selectedPoster"></p>
-
-  <form id="orderForm">
-   <label>Your Name</label>
-   <input id="customerName" required placeholder="Enter your name">
-
-   <label>Mobile Number</label>
-   <input id="mobile" type="tel" maxlength="10"
-   pattern="[0-9]{10}" required placeholder="10 digit mobile number">
-
-   <label>Poster Description</label>
-   <textarea id="details" required
-   placeholder="Describe your poster..."></textarea>
-
-   <button type="submit">Order on WhatsApp</button>
-  </form>
-
-  <button class="back" onclick="closeOrder()">Back</button>
- </div>
+<section class="hero">
+<h2>Creative Posters For Everyone</h2>
+<p>Choose your favourite design and order on WhatsApp.</p>
 </section>
 
-<footer>© 2026 SUMXT DESIGNS</footer>
+<main class="container">
+<div class="grid">
+
+<div class="card">
+<img src="posters/sumxt-poster-01.jpg" alt="Classic Blue Poster">
+<div class="info"><h3>Classic Blue Design</h3><div class="price">₹49</div>
+<button onclick="order('Classic Blue Design')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-02.jpg" alt="Business Poster">
+<div class="info"><h3>Business Promotion</h3><div class="price">₹49</div>
+<button onclick="order('Business Promotion')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-03.jpg" alt="Neon Gaming Poster">
+<div class="info"><h3>Neon Gaming Style</h3><div class="price">₹49</div>
+<button onclick="order('Neon Gaming Style')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-04.jpg" alt="Creative Poster">
+<div class="info"><h3>Creative Promotion</h3><div class="price">₹49</div>
+<button onclick="order('Creative Promotion')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-05.jpg" alt="Premium Gold Poster">
+<div class="info"><h3>Premium Gold Design</h3><div class="price">₹49</div>
+<button onclick="order('Premium Gold Design')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-06.jpg" alt="Social Media Poster">
+<div class="info"><h3>Social Media Design</h3><div class="price">₹49</div>
+<button onclick="order('Social Media Design')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-07.jpg" alt="Gaming Red Poster">
+<div class="info"><h3>Gaming Red Style</h3><div class="price">₹49</div>
+<button onclick="order('Gaming Red Style')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-08.jpg" alt="Minimal Poster">
+<div class="info"><h3>Minimal Studio Design</h3><div class="price">₹49</div>
+<button onclick="order('Minimal Studio Design')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-09.jpg" alt="Social Platform Poster">
+<div class="info"><h3>Social Platform Design</h3><div class="price">₹49</div>
+<button onclick="order('Social Platform Design')">Order Now</button></div>
+</div>
+
+<div class="card">
+<img src="posters/sumxt-poster-10.jpg" alt="Neon Sign Poster">
+<div class="info"><h3>Neon Sign Design</h3><div class="price">₹49</div>
+<button onclick="order('Neon Sign Design')">Order Now</button></div>
+</div>
+
+</div>
+</main>
+
+<footer>
+<h3>SUMXT DESIGNS</h3>
+<p>Design • Create • Inspire</p>
+<p>© 2026 SUMXT DESIGNS</p>
+</footer>
 
 <script>
-const whatsappNumber="918082966942";
-let selected=null;
-
-const posters=Array.from({length:30},(_,i)=>({
- name:"Poster Design "+(i+1),
- price:49
-}));
-
-const grid=document.getElementById("posterGrid");
-
-posters.forEach((poster,index)=>{
- const card=document.createElement("div");
- card.className="card";
-
- card.innerHTML=`
-  <div class="poster">
-   SUMXT<br>DESIGNS<br>#${index+1}
-  </div>
-  <h3>${poster.name}</h3>
-  <div class="price">₹${poster.price}</div>
-  <button onclick="openOrder(${index})">Order Now</button>
- `;
-
- grid.appendChild(card);
-});
-
-function openOrder(index){
- selected=posters[index];
-
- document.getElementById("selectedPoster").textContent=
- selected.name+" | ₹"+selected.price;
-
- document.getElementById("home").style.display="none";
- document.querySelector("header").style.display="none";
- document.querySelector("footer").style.display="none";
- document.getElementById("orderPage").style.display="block";
+function order(poster){
+ const message = "Hello SUMXT DESIGNS! I want to order: " + poster + " (₹49).";
+ const url = "https://wa.me/918082966942?text=" + encodeURIComponent(message);
+ window.open(url, "_blank");
 }
-
-function closeOrder(){
- document.getElementById("orderPage").style.display="none";
- document.getElementById("home").style.display="block";
- document.querySelector("header").style.display="block";
- document.querySelector("footer").style.display="block";
-}
-
-document.getElementById("orderForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- const name=document.getElementById("customerName").value.trim();
- const mobile=document.getElementById("mobile").value.trim();
- const details=document.getElementById("details").value.trim();
-
- const message=
- "New Poster Order\n"+
- "Name: "+name+"\n"+
- "Mobile: "+mobile+"\n"+
- "Poster: "+selected.name+"\n"+
- "Price: ₹"+selected.price+"\n"+
- "Details: "+details;
-
- window.open(
-  "https://wa.me/"+whatsappNumber+
-  "?text="+encodeURIComponent(message),
-  "_blank"
- );
-});
 </script>
 
 </body>
